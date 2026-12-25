@@ -153,11 +153,11 @@ homepage = https://github.com/yourname/mymod
 
 **Required Fields:**
 - `name`: Unique identifier (must match DLL filename)
-- `displayName`: Human-readable name
-- `description`: Short description
+- `version`: SemVer 2.0 version (e.g. `1.0.0`); there is no default
+- `description`: Short description (packing fails when it is missing)
 
 **Optional Fields:**
-- `version`: SemVer 2.0 version (defaults to `1.0.0`)
+- `displayName`: Human-readable name (falls back to `name`)
 - `authors`: Mod author(s)
 - `tags`: Comma-separated search tags
 - `license`: SPDX license identifier
@@ -166,7 +166,7 @@ homepage = https://github.com/yourname/mymod
 ## Validation Rules
 
 1. **DLL Name Match**: The `name` field must match the DLL filename (without `.dll` extension)
-2. **SemVer Version**: If `version` is specified, it must be valid SemVer 2.0 (e.g., `1.0.0`, `2.3.4-beta`)
+2. **SemVer Version**: `version` must be valid SemVer 2.0 (e.g., `1.0.0`, `2.3.4-beta`)
 3. **NuGet ID**: The `name` must be a valid NuGet ID (starts with letter/underscore, contains only alphanumeric, `.`, `_`, `-`)
 
 ## Error Handling
