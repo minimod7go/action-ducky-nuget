@@ -9,7 +9,7 @@ GitHub Action for packaging and publishing game mods to NuGet servers following 
 - **Validation**: Ensures `name` matches DLL filename and `version` is SemVer 2.0 compliant
 - **Multi-Server Support**: Publish to nuget.org or custom NuGet servers
 - **Icon Handling**: Automatically copies `preview.png` to `icon.png` for NuGet gallery
-- **Trusted Publisher Support**: Use OIDC/Trusted Publisher or API key for authentication
+- **Trusted Publisher Support**: Use OIDC/Trusted Publisher (via `NuGet/login`, which returns a temporary API key) or a stored API key
 
 ## Usage
 
@@ -115,7 +115,7 @@ jobs:
 |-------|----------|---------|-------------|
 | `mod_folder_path` | Yes | - | Path to the mod folder containing `info.ini` and mod files |
 | `nuget_server` | No | `https://api.nuget.org/v3/index.json` | NuGet server URL |
-| `nuget_api_key` | No | - | API key for authentication (omit to use Trusted Publisher) |
+| `nuget_api_key` | No | - | API key for authentication; needed when `push` is `true` (with Trusted Publisher, pass the key from `NuGet/login`) |
 | `push` | No | `true` | Whether to push the package to NuGet server after packing (set to `false` for pack-only mode) |
 
 ## Outputs
@@ -145,7 +145,7 @@ name = MyMod
 displayName = My Awesome Mod
 description = This mod does amazing things
 version = 1.0.0
-authors = Your Name
+author = Your Name
 tags = gameplay,ui,utility
 license = MIT
 homepage = https://github.com/yourname/mymod
@@ -158,7 +158,7 @@ homepage = https://github.com/yourname/mymod
 
 **Optional Fields:**
 - `displayName`: Human-readable name (falls back to `name`)
-- `authors`: Mod author(s)
+- `author`: Mod author(s)
 - `tags`: Comma-separated search tags
 - `license`: SPDX license identifier
 - `homepage`: Project URL
@@ -258,7 +258,7 @@ jobs:
 
 This action is a thin wrapper around [`@ducky7go/ducky-cli`](https://github.com/minimod7go/ducky-cli), which handles all NuGet packaging logic. The action:
 - Accepts GitHub Action inputs and translates them to CLI arguments
-- Executes `ducky nuget push` with the `--pack` flag
+- Executes `ducky nuget push --pack`, or `ducky nuget pack` when `push` is `false`
 - Preserves all existing input/output interfaces for backward compatibility
 
 ## License

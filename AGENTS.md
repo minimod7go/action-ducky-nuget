@@ -35,6 +35,7 @@ Runner requirement: ducky-cli runs `nuget.exe` through Mono on Linux, so `mono-c
 
 - `@ducky7go/ducky-cli` is unpinned at runtime. `src/index.ts` runs `npx -y @ducky7go/ducky-cli`, which fetches the latest published version; the `^0.0.4` in `package.json` does not control what runs.
 - README says the action validates `info.ini`, the DLL name and SemVer. That validation is done by ducky-cli; `src/index.ts` only checks that the folder and `info.ini` exist.
+- ducky-cli reads `author` (not `authors`) from `info.ini`, and a push fails without an API key (`--api-key` or `NUGET_API_KEY`), although `action.yml` and `src/index.ts` describe an empty key as Trusted Publisher mode. Trusted Publisher works through the key that `NuGet/login` returns.
 - The `version` output is a regex on `info.ini` (default `1.0.0`), independent of what ducky-cli packs.
 - `@v1`, which README pins, resolves to the **branch** `v1` (created at `v1.1.2`), not a tag. After a new `v1.x.y` release, fast-forward `v1` to it and push it to `origin` and `github` (`sync-main.yml` only carries `main`). Never create a tag named `v1`: it matches `v*`, so `publish-mod.yml` would publish the sample mod as version `1`.
 - `test-default-push` in `test-pack-only.yml` uses `continue-on-error` and its verify step only prints a note, so it cannot fail the job.
